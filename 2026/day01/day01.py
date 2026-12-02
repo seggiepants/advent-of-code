@@ -1,0 +1,16 @@
+import pandas as pd
+from pathlib import Path
+from functools import reduce
+
+root = Path(__file__).parent.absolute()
+
+# read the contents of a csv file
+dataset = pd.read_csv(Path.joinpath(root, "input.csv"), header=None)
+
+# part 1
+top_three = dataset[0].value_counts()[0:3]
+print(f'Total: {reduce(lambda total, current: total * current, top_three._get_axis(0))}')
+
+# part 2
+bottom_three = dataset[0].value_counts()[-3:]
+print(f'Total: {reduce(lambda total, current: total * current, bottom_three._get_axis(0))}')
