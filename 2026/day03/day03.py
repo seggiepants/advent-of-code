@@ -1,4 +1,3 @@
-import re 
 def check_square(rows, row, col, size):
     if col + size > len(rows):
         return False
@@ -69,7 +68,8 @@ def part_02(rows):
 if __name__ == "__main__":
     with open("input.txt", "r", encoding="utf-8") as f:
         program = f.read()
-    program = program.strip()    
-    print(part_01(program.splitlines()))
+    program = program.strip()  
+    program = program.splitlines()  
+    print(part_01(program))
     
-    print(part_02(program.splitlines()))
+    print(part_02(program))
